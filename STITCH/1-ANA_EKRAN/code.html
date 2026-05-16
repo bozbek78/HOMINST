@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HomeAI - Smart Home Social</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="typography">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+<style data-purpose="custom-layout">
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .active-tab-indicator {
+      position: relative;
+    }
+    .active-tab-indicator::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: #166534; /* dark green */
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head>
+<body class="bg-gray-50 text-gray-900 max-w-md mx-auto min-h-screen shadow-2xl relative flex flex-col">
+<!-- BEGIN: MainHeader -->
+<header class="bg-white px-4 pt-4 pb-2 flex items-center justify-between sticky top-0 z-50">
+<div class="flex items-center gap-2">
+<!-- House Logo Icon -->
+<div class="text-green-800" data-purpose="app-logo">
+<svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="28" xmlns="http://www.w3.org/2000/svg"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline><path d="M12 15c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"></path></svg>
+</div>
+<h1 class="text-2xl font-bold text-green-900 tracking-tight">HomeAI</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex -space-x-2">
+<img alt="User 1" class="w-8 h-8 rounded-full border-2 border-white object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp0PW3tdBHlzfsBDiSTb2eCVCJj8bzDa7pUdcfVDXIF37NuspjkvsxbTNpu_FsTjS2eNey12NyXpwh4l35vgw3v78HFckeMQbC-Kboc7t_jP3BPLQtuwQLAlz502oqA_lY1hyorQ-vjJVgLREynw_IXCZVAuVu_tjvTpIh1k12ND9WG_C74wrdGd76ag7MeTdq9t6oMjQYn2zri2R_vNOALnPk7oC72BuEut-DpOD2VPFoLiZhVP5naJFMATtiDrwoue4B5evGhCU"/>
+<img alt="User 2" class="w-8 h-8 rounded-full border-2 border-white object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ4KEp6e-Qb_eFUoaw8-LQ29wx0_GAEtVqgYD9rut74x5GSibJCUwLCk-Ngaq03AUgiLG7ltJ39lKWCHeejJ7RzRkxHcuHkbTogxylliALsB7T_rY8vt9WBjUjgEh1INxCMdq2PNCtJ3r67EXTxAhbBbJOrZfplFpCGaSeduej_W1JbdCfriCaAw7tbR8oHtWwf5Igec2J23CyMeFUBbLg99F9VDFHQ8vs3K65AOhlHMu7YuCbMIPEyyM0qsROuhOk_rNR_gYu2v4"/>
+</div>
+<button class="relative p-1">
+<svg class="text-gray-600" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+<span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+</button>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: CategoryScroll -->
+<section class="bg-white overflow-x-auto no-scrollbar py-4 px-4 flex gap-4 border-b border-gray-100">
+<!-- Paylaş -->
+<div class="flex flex-col items-center gap-1 shrink-0">
+<div class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center text-green-700 border-2 border-gray-200">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</div>
+<span class="text-xs font-medium text-gray-600">Paylaş</span>
+</div>
+<!-- Yemek -->
+<div class="flex flex-col items-center gap-1 shrink-0">
+<div class="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center text-red-400">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
+</div>
+<span class="text-xs font-medium text-gray-600">Yemek</span>
+</div>
+<!-- Temizlik -->
+<div class="flex flex-col items-center gap-1 shrink-0">
+<div class="w-14 h-14 rounded-full bg-green-50 flex items-center justify-center text-green-400">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18Z"></path><path d="M8 12a4 4 0 0 1 8 0"></path></svg>
+</div>
+<span class="text-xs font-medium text-gray-600">Temizlik</span>
+</div>
+<!-- Alışveriş -->
+<div class="flex flex-col items-center gap-1 shrink-0">
+<div class="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center text-blue-400">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+</div>
+<span class="text-xs font-medium text-gray-600">Alışveriş</span>
+</div>
+<!-- Çocuk -->
+<div class="flex flex-col items-center gap-1 shrink-0">
+<div class="w-14 h-14 rounded-full bg-orange-50 flex items-center justify-center text-orange-400">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"></path><path d="M12 12c-4 0-7 3-7 7v2h14v-2c0-4-3-7-7-7Z"></path></svg>
+</div>
+<span class="text-xs font-medium text-gray-600">Çocuk</span>
+</div>
+<!-- Diğer -->
+<div class="flex flex-col items-center gap-1 shrink-0">
+<div class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><line x1="9" x2="15" y1="9" y2="15"></line><line x1="15" x2="9" y1="9" y2="15"></line></svg>
+</div>
+<span class="text-xs font-medium text-gray-600">Diğer</span>
+</div>
+</section>
+<!-- END: CategoryScroll -->
+<!-- BEGIN: MainTabs -->
+<nav class="bg-white px-4 py-3 flex justify-between items-center text-sm font-medium text-gray-400 border-b border-gray-100">
+<a class="text-green-800 active-tab-indicator" href="#">Akış</a>
+<a class="relative" href="#">Görevler <span class="absolute -top-1 -right-2 w-1.5 h-1.5 bg-green-600 rounded-full"></span></a>
+<a href="#">Takvim</a>
+<a href="#">Alışveriş</a>
+<button class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-green-50 to-purple-50 border border-green-200/50 shadow-sm ml-2">
+<span class="material-symbols-outlined text-[14px] text-green-700" style="font-variation-settings: 'FILL' 1">auto_awesome</span>
+<span class="text-[11px] font-bold bg-gradient-to-r from-green-800 to-purple-800 bg-clip-text text-transparent">AI Özet</span>
+</button></nav>
+<!-- END: MainTabs -->
+<!-- BEGIN: FeedContent -->
+<main class="flex-1 overflow-y-auto pb-32">
+<!-- Post 1: Ece -->
+<article class="bg-white mt-3 p-4 border-y border-gray-100" data-purpose="post-card">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<img alt="Ece Profile" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUbdamnDNjbidG0NyLGPEYf0fKrJCzxWqcChwJiDtU1EajvnRVmxjNA-Jmi7fnJC-JBDINYYhDTXONYtYORN2XP64Tax9AiUoLOCVKCjxAwSYQl_jakyZYCnQJfC5dG98vvjxzA_zaCf8-j8_KZ1TwavJOd8azzw-p8rG7ZMC19sPgJ2GDb4nYOmKY3HpGfwOYVT5XCdviXnU4uGfUTdNDQ5GFfG0WpzXsRAiRQ4MjEl16u5nYyKpcuOjea7LE_kV1mHX30b9BB_w"/>
+<div>
+<h4 class="text-sm font-bold">Ece</h4>
+<p class="text-xs text-gray-400">Bugün 19:30</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-orange-50 text-orange-600 text-[10px] font-bold px-3 py-1 rounded-full uppercase">Yemek</span>
+<button class="text-gray-400">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+</button>
+</div>
+</div>
+<p class="text-sm text-gray-800 mb-3">Bugün akşam yemeğini ben yaptım. 🥣 Herkese afiyet olsun! ❤️</p>
+<div class="rounded-xl overflow-hidden mb-3">
+<img alt="Dinner Table" class="w-full h-48 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK3VfuDNVemS28uG6A4IQN3WASkPtZF2go6EKjNN2_TvGtd1n9vTpn-LdcQNaj0gqJzvduwtsgcRe7IgvpYTDLCgLS4s6OraXPIP3aCfaiEhx2cLXFtGWkgKqfqJP08W7CWaBF1Z7Ccx4UjOD7sRb-JomBZGScYOW7qLm6B4-vPyCZCBQWTdSVYwm_PCMJiMEXdZOr-CsgeZdlU1YLn9tsf9-SD2gitplCViIG2jmHbJlzQmFEzR8XwxFaJ_16l_-DwGlkFws4ICc"/>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4 text-xs text-gray-500">
+<button class="flex items-center gap-1">
+<svg class="text-red-500" fill="#EF4444" height="16" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+<span>12</span>
+</button>
+<button class="flex items-center gap-1">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+<span>3</span>
+</button>
+</div>
+<button class="text-xs font-semibold px-4 py-1.5 border border-gray-300 rounded-lg text-gray-700">Teşekkür Et</button>
+</div>
+</article>
+<!-- Post 2: Mert -->
+<article class="bg-white mt-3 p-4 border-y border-gray-100" data-purpose="post-card">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<img alt="Mert Profile" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKxsGJq42R8y8X5M3Y5weNOHzgvpfIP3BCynLYZHq4TU47tYF9Oj-tNys2dBAwvdby77LRz9Ehqqg1OG6XNHMK7r4x6dXPTaFN1vrW8sMd-zxhtlEzeP0bKcmYBdkfZzh3b4BgyF0miC0dFL36bUwPQV7c8jmetefnhoQektLZt16oEhDK9wcUHwuZWNZiRtbhz9VKC6PlimOiuKvvOyoA9eYZPqVTREcaDPfG7WD-qVcqSOe1cArcHtPULtH744b1u2_WuwPfobo"/>
+<div>
+<h4 class="text-sm font-bold">Mert</h4>
+<p class="text-xs text-gray-400">Bugün 17:45</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-green-50 text-green-600 text-[10px] font-bold px-3 py-1 rounded-full uppercase">Temizlik</span>
+<button class="text-gray-400">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+</button>
+</div>
+</div>
+<p class="text-sm text-gray-800 mb-3">Salon toparlandı! Öncesi &amp; sonrası 👇</p>
+<!-- Before/After Simulation -->
+<div class="relative rounded-xl overflow-hidden mb-3 flex gap-1">
+<div class="w-1/2 relative">
+<img alt="Before" class="w-full h-40 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4ybJXXu2_3rH7O5f25ATvH-8ukA15XpXACXgJg0ZWNrHqqksosu8FyngwpQtBdKv_yevtLdhPJJ6UcrqbCbxmIrQwgLWencX7p6Fr5ItShtJdPIjIi77Pap_PGqfFDKNO_102qTfOV3yhSlUi9cIPyQFRQEAwh5AIMd3mUqc4wvYLjAiGjKRTzuO5xOnLzafxOF_1HFy0KlmI6aq931rIIm-5FpysBmEc6tLP0J36ywRd3xM23RFglNLFwVh06jKnjb0hSLW4b_o"/>
+<div class="absolute inset-0 bg-black/10"></div>
+</div>
+<div class="w-1/2 relative">
+<img alt="After" class="w-full h-40 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3DBsWG09X2ui8U-I7aWbDaIkhrT2X_z2pk5tKJ76JkRUfjBwT_04hQcLwxwxFLY_PJEgqTkWFpKjoqVNtT7eCV4YQPAbZ7RkTrl5GvIQ5ABSEfWP8NGihB5GEKvvWeYhlbYVeNaYebcD_aIKDR1HvW4fRTfFWG2C6zX3qpMS5NJ0PU6Hbyur7pY-YR4MAm4MB1TglMcACCkokcrlYNzezTifnYGjG3X33aq_G4O6ebKRWHNGgICHZLZiqo_hJcjB2fOgZobTwSaE"/>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-white rounded-full shadow-lg flex items-center justify-center z-10 border border-gray-100">
+<svg class="text-gray-400" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4 text-xs text-gray-500">
+<button class="flex items-center gap-1">
+<svg class="text-red-500" fill="#EF4444" height="16" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+<span>8</span>
+</button>
+<button class="flex items-center gap-1">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+<span>2</span>
+</button>
+</div>
+<button class="text-xs font-semibold px-4 py-1.5 border border-gray-300 rounded-lg text-gray-700">Teşekkür Et</button>
+</div>
+</article>
+<!-- Post 3: Ece (Incomplete for scrolling context) -->
+<article class="bg-white mt-3 p-4 border-y border-gray-100 opacity-60">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<img alt="Ece Profile" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLKJBtWhxxK0dn_k6MiL67UgiWu9VEyGdy03hAtvDSlhTm1iskpCXvcStjLESTki37nqDLNaGO-IE-6Mw6t3sfk0pt7bzAXpCda_41w3yp8OkTd5FJj_wC5COPl65zmrYQLYQGhwZByHfpH7vtAU9WBRSNbIdXuvVqDE_fFKibIoGZXBiy8Ri7n7HMn-04-IwNZBkQ9LvaMZKY0NevrUcNcTSNEQvvahjWlZu2apCaA21umlCLSl90cN-6flHXRCa5D95NRIHA4i4"/>
+<div>
+<h4 class="text-sm font-bold">Ece</h4>
+<p class="text-xs text-gray-400">Bugün 14:20</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-purple-50 text-purple-600 text-[10px] font-bold px-3 py-1 rounded-full uppercase">Alışveriş</span>
+<button class="text-gray-400">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+</button>
+</div>
+</div>
+<p class="text-sm text-gray-800 mb-3">Market alışverişini tamamladım. 🛒</p>
+<div class="rounded-xl overflow-hidden">
+<img alt="Groceries" class="w-full h-32 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAwp-Qd_EbZKh0xIJUVw8wDDWtdwVdMD-zEAnAPvPHR63m5P8LC6CGg587-DClpYcFHpD0OW2KctGMUik1Q4N-shaUb9uxDkjLWE_Cxh-KXM4JtT75G6ZYHcgQGKr08Z0Og4XxWUv74TAltUa3BJrt4VrrvqGpvmzvCZvU7QfkL-GfyuTjxPO9av92Lp6uzbpeBzi-HtekU07xRqX5OSIWK3waziCnvjWF-XO6fOv4kdn2XVm16v32MfbofEEWCIC4tYEzGkFt4HY"/>
+</div>
+</article>
+</main>
+<!-- END: FeedContent -->
+<!-- BEGIN: FloatingActionButton (Part of UI Flow) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-green-800 text-white rounded-full flex items-center justify-center shadow-lg z-50">
+<svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="28" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+<!-- END: FloatingActionButton -->
+<!-- BEGIN: AI-AssistantBanner -->
+<div class="fixed bottom-20 left-4 right-4 bg-green-50 border border-green-100 rounded-xl p-3 shadow-sm z-40 flex items-start gap-3">
+<div class="mt-0.5 text-green-700">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold text-green-900 mb-0.5">Al Asistan</p>
+<p class="text-[11px] leading-relaxed text-green-800">Bu hafta temizlik işleri sende daha yoğun görünüyor. İstersen görevlere birlikte göz atabiliriz.</p>
+</div>
+<div class="text-green-600 self-center">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</div>
+</div>
+<!-- END: AI-AssistantBanner -->
+<!-- BEGIN: BottomNavigation -->
+<footer class="bg-white border-t border-gray-100 px-6 py-2 pb-6 fixed bottom-0 left-0 right-0 max-w-md mx-auto z-50">
+<div class="flex justify-between items-center">
+<div class="flex flex-col items-center gap-1 text-green-800">
+<svg fill="currentColor" height="22" viewbox="0 0 24 24" width="22" xmlns="http://www.w3.org/2000/svg"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+<span class="text-[10px] font-bold">Ana Sayfa</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M7 8h10"></path><path d="M7 12h10"></path><path d="M7 16h10"></path></svg>
+<span class="text-[10px]">Akış</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<div class="w-10 h-10 bg-green-700 rounded-full flex items-center justify-center text-white -mt-5 shadow-lg">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</div>
+<span class="text-[10px]">Paylaş</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+<span class="text-[10px]">Bildirimler</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+<span class="text-[10px]">Profil</span>
+</div>
+</div>
+</footer>
+<!-- END: BottomNavigation -->
+</body></html>
